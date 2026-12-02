@@ -1,78 +1,157 @@
 # Expense Tracker
 
-A simple, lightweight expense tracking web application to help users record, categorize, and visualize personal expenses. Built for ease of use with a clean UI and basic analytics.
+A Flask and MySQL-based web application for managing personal expenses, tracking monthly spending, and understanding spending habits through interactive visualizations.
 
 ## Features
 
-- Add, edit, and delete expenses
-- Categorize expenses (e.g., Food, Transport, Utilities)
-- View expenses by date range and category
-- Summary dashboard with totals and simple charts
-- Export expenses to CSV
-- Responsive layout for mobile and desktop
+- Add, edit, and delete expenses.
+- Categorize expenses such as Food, Travel, Rent, Education, Entertainment, Groceries, Personal, and Others.
+- Monthly dashboard with month and year filters.
+- View total expenses for the selected month.
+- Identify the highest-spending category.
+- Category-wise spending visualization using Chart.js.
+- Compare current and previous monthly spending with a line chart.
+- Set a monthly budget and monitor budget status.
+- Light and dark mode support.
 
 ## Tech Stack
 
-- Frontend: HTML, CSS, JavaScript (or your chosen framework)
-- Backend: (optional) Node.js / Express or any backend of your choice
-- Database: (optional) SQLite / PostgreSQL / MongoDB
+- **Backend:** Python, Flask
+- **Database:** MySQL
+- **Database Connector:** mysql-connector-python
+- **Frontend:** HTML, CSS, JavaScript, Jinja2
+- **Charts:** Chart.js
+- **Configuration:** python-dotenv
 
-> Tip: If this is a client-only project, remove backend/database sections.
+## Project Structure
 
-## Installation
+```text
+expense-tracker/
+├── app.py
+├── test_db.py
+├── requirements.txt
+├── .gitignore
+├── README.md
+├── templates/
+│   ├── dashboard.html
+│   ├── add_expense.html
+│   ├── edit_expense.html
+│   └── expenses.html
+└── static/
+    ├── css/
+    └── js/
+```
 
-1. Clone the repository:
+## How It Works
 
-   git clone https://github.com/Shalini-priya6299/expense-tracker.git
-   cd expense-tracker
+The application follows a simple client-server architecture:
 
-2. Install dependencies (if applicable):
+Browser → Flask Routes → MySQL Database → Flask Templates → Browser
 
-   npm install
+Flask handles application requests, executes parameterized SQL queries, retrieves expense information, and passes the results to Jinja2 templates. Chart.js visualizes the spending data.
 
-3. Start the development server:
+## Installation and Setup
 
-   npm start
+### 1. Clone the repository
 
-4. Open the app in your browser at http://localhost:3000 (or as your app specifies)
+```bash
+git clone https://github.com/Shalini-priya6299/expense-tracker.git
+cd expense-tracker
+```
 
-## Usage
+### 2. Install dependencies
 
-- Click "Add Expense" to create a new expense entry.
-- Use filters to view expenses for a specific date range or category.
-- Check the dashboard to see totals and charts for spending trends.
-- Export data to CSV from the export button.
+```bash
+pip install -r requirements.txt
+```
 
-## Configuration
+### 3. Configure MySQL
 
-- If using a backend, set environment variables in a `.env` file (examples):
+Install and start MySQL Server.
 
-  PORT=3000
-  DATABASE_URL=your_database_url
+Create the database:
 
-## Screenshots
+```sql
+CREATE DATABASE expense_tracker;
+USE expense_tracker;
+```
 
-Include screenshots in the `assets/` or `docs/` folder and reference them here:
+Create the expenses table:
 
-![Dashboard](assets/dashboard.png)
+```sql
+CREATE TABLE expenses (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    title VARCHAR(100) NOT NULL,
+    amount DECIMAL(10,2) NOT NULL,
+    category VARCHAR(50) NOT NULL,
+    expense_date DATE NOT NULL
+);
+```
 
-## Development
+Create the monthly budget table:
 
-- Run tests: `npm test`
-- Lint: `npm run lint`
-- Build for production: `npm run build`
+```sql
+CREATE TABLE monthly_budget (
+    amount DECIMAL(10,2) NOT NULL
+);
+```
 
-## Contributing
+### 4. Configure environment variables
 
-Contributions are welcome! Please open an issue or submit a pull request with a clear description of changes.
+Create a `.env` file in the project root:
 
-1. Fork the repo
-2. Create a branch: `git checkout -b feature/your-feature`
-3. Commit your changes: `git commit -m "Add some feature"`
-4. Push to the branch: `git push origin feature/your-feature`
-5. Open a pull request
+```env
+DB_HOST=localhost
+DB_USER=root
+DB_PASSWORD=your_mysql_password
+DB_NAME=expense_tracker
+DB_PORT=3306
+```
 
+Replace the example password with your own MySQL password.
 
-## Contact
+**Important:** Never commit your `.env` file or expose database credentials publicly.
 
-Created by Shalini-priya6299 — feel free to open issues for bugs or feature requests.
+### 5. Run the application
+
+```bash
+python app.py
+```
+
+Open the application in your browser:
+
+http://127.0.0.1:5000
+
+## Application Routes
+
+| Route | Description |
+|---|---|
+| `/` | Monthly dashboard and spending analytics |
+| `/add` | Add a new expense |
+| `/expenses` | View all expenses |
+| `/edit/<id>` | Edit an existing expense |
+| `/delete/<id>` | Delete an expense |
+| `/set_budget` | Set the monthly budget |
+| `/health` | Check application status |
+
+## Security
+
+- Database credentials are loaded through environment variables.
+- `.env` is excluded from Git using `.gitignore`.
+- SQL queries use parameterized statements to help prevent SQL injection.
+- Flask debug mode is disabled by default.
+
+## Future Improvements
+
+- User authentication and personalized expense tracking.
+- Server-side input validation.
+- CSRF protection.
+- Monthly budget management.
+- CSV export functionality.
+- Cloud database integration.
+
+## Author
+
+**Shalini Priya**
+
+GitHub: [Shalini-priya6299](https://github.com/Shalini-priya6299)

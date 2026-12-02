@@ -1,17 +1,21 @@
 from flask import Flask, render_template, request, redirect, url_for
 import mysql.connector, json
 from datetime import date
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
 
 app = Flask(__name__)
 
 # -------------------- DATABASE CONNECTION --------------------
 def get_db_connection():
     return mysql.connector.connect(
-        host="localhost",
-        user="root",
-        password="NewPassword123!",
-        database="expense_tracker",
-        port=3306
+        host=os.environ.get("DB_HOST", "localhost"),
+        user=os.environ.get("DB_USER", "root"),
+        password=os.environ.get("DB_PASSWORD"),
+        database=os.environ.get("DB_NAME", "expense_tracker"),
+        port=int(os.environ.get("DB_PORT", 3306)),
     )
 
 @app.route("/health")
@@ -239,4 +243,4 @@ def delete_expense(id):
 
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(debug=os.environ.get("FLASK_DEBUG") == "1")
